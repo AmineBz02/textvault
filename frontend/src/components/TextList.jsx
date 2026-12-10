@@ -1,4 +1,4 @@
-export default function TextList({ texts }) {
+export default function TextList({ texts, onDelete }) {
   if (texts.length === 0) {
     return <p>No saved texts yet.</p>;
   }
@@ -13,6 +13,9 @@ export default function TextList({ texts }) {
           <small>
             {new Date(text.createdAt).toLocaleString()}
           </small>
+           <button onClick={() => onDelete(text.id)}>
+            Delete
+          </button>
         </article>
       ))}
     </div>

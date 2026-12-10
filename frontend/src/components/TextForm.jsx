@@ -25,6 +25,7 @@ export default function TextForm({ onSave, loading }) {
       <button disabled={loading || !content.trim()}>
         {loading ? "Saving..." : "Save Text"}
       </button>
+      
     </form>
   );
 }

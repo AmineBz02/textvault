@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import TextForm from "./components/TextForm";
 import TextList from "./components/TextList";
-import { getTexts, createText } from "./services/textService";
+import { getTexts, createText, deleteText } from "./services/textService";
 import "./App.css";
 
 export default function App() {
@@ -14,9 +14,10 @@ export default function App() {
     setError("");
     try {
       setTexts(await getTexts());
-    } catch {
-      setError("Unable to load texts.");
-    } finally {
+    }  catch (err) {
+    setError(err.message);
+    throw err;
+  }finally {
       setLoading(false);
     }
   }
@@ -33,7 +34,16 @@ export default function App() {
       setLoading(false);
     }
   }
+async function handleDelete(id) {
+  setError("");
 
+  try {
+    await deleteText(id);
+    await loadTexts();
+  } catch (err) {
+    setError(err.message);
+  }
+}
   useEffect(() => {
     loadTexts();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -48,7 +58,7 @@ export default function App() {
 
       {error && <p role="alert">{error}</p>}
 
-      <TextList texts={texts} />
+      <TextList texts={texts} onDelete={handleDelete} />
     </main>
   );
 }
