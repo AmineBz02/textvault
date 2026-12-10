@@ -43,7 +43,14 @@ public class TextService {
 
         return toResponse(text);
     }
+    @Transactional
+    public void delete(Long id) {
+        if (!repository.existsById(id)) {
+            throw new TextNotFoundException(id);
+        }
 
+        repository.deleteById(id);
+}
     private TextResponse toResponse(Text text) {
         return new TextResponse(
             text.getId(),
@@ -51,4 +58,5 @@ public class TextService {
             text.getCreatedAt()
         );
     }
+    
 }

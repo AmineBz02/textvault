@@ -38,4 +38,9 @@ public class TextController {
     public TextResponse findById(@PathVariable Long id) {
         return textService.findById(id);
 }
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        textService.delete(id);
+}
 }
