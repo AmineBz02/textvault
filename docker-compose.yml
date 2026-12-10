@@ -1,0 +1,51 @@
+services:
+
+  db:
+    image: postgres:17-alpine
+    container_name: textvault-db
+    environment:
+      POSTGRES_DB: textvault
+      POSTGRES_USER: textvault_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - textvault-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U textvault_user -d textvault"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: textvault-backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/textvault
+      DB_USERNAME: textvault_user
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - textvault-network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    container_name: textvault-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    networks:
+      - textvault-network
+
+volumes:
+  postgres_data:
+
+networks:
+  textvault-network:
+    driver: bridge
