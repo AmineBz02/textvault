@@ -35,7 +35,7 @@
 
 
 package com.textvault.repository;
-
+import com.textvault.TestcontainersConfiguration;
 import com.textvault.model.Text;
 import org.junit.jupiter.api.Test;
 
@@ -43,6 +43,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest; // New package path
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.context.annotation.Import;
 // Testcontainers 2.x new package path and class name
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
@@ -53,6 +54,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DataJpaTest
 @AutoConfigureTestDatabase(replace =  AutoConfigureTestDatabase.Replace.NONE) // Critical: disable data source replacement
 @Testcontainers
+@Import(TestcontainersConfiguration.class) 
 
 class TextRepositoryTest {
 
